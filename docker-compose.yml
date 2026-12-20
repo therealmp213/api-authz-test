@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: securenotes
+    ports:
+      - "8000:8000"
+    environment:
+      - VULNERABLE=${VULNERABLE:-1}
+      - SECRET_KEY=${SECRET_KEY:-change-me-only-for-tests-32-bytes!}
+      - DATABASE_URL=sqlite:////code/data/securenotes.db
+    volumes:
+      - dbdata:/code/data
+
+volumes:
+  dbdata:
