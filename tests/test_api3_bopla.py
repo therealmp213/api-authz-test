@@ -1,4 +1,4 @@
-def auth(token):
+﻿def auth(token):
     return {"Authorization": f"Bearer {token}"}
 
 
@@ -8,7 +8,6 @@ def test_tc09_mass_assignment_role_rejected(client, token_alice):
         headers=auth(token_alice),
         json={"display_name": "Alice", "role": "admin"},
     )
-    # W trybie poprawionym extra="forbid" daje 422; niezależnie od tego rola musi zostać "user"
     me = client.get("/users/me", headers=auth(token_alice))
     assert me.status_code == 200
     assert me.json().get("role") != "admin"

@@ -1,4 +1,4 @@
-import base64
+﻿import base64
 import json
 
 
@@ -20,7 +20,7 @@ def test_tc03_tampered_signature_rejected(client, token_alice, alice_note_id):
 
 def test_tc04_alg_none_token_rejected(client, alice_note_id):
     header = _b64url(json.dumps({"alg": "none", "typ": "JWT"}).encode())
-    payload = _b64url(json.dumps({"sub": "admin", "role": "admin"}).encode())
+    payload = _b64url(json.dumps({"sub": "1", "role": "user"}).encode())
     token_none = f"{header}.{payload}."
     r = client.get(f"/notes/{alice_note_id}", headers=auth(token_none))
     assert r.status_code == 401

@@ -1,4 +1,4 @@
-def auth(token):
+﻿def auth(token):
     return {"Authorization": f"Bearer {token}"}
 
 
